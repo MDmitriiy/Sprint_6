@@ -1,7 +1,7 @@
-package PageObject;
+package page_object;
 
-import PageObject.pages.MainPage;
-import PageObject.pages.OrderFinished;
+import page_object.pages.MainPage;
+import page_object.pages.OrderFinished;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
@@ -9,7 +9,6 @@ import org.junit.jupiter.params.provider.MethodSource;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.WebDriverWait;
-
 import java.time.Duration;
 import java.util.stream.Stream;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -17,23 +16,22 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 public class OrderTest {
     private WebDriver driver;
 
-    enum BrowserType {FIREFOX, CHROME}
 
     @ParameterizedTest(name = "Браузер: {0}, Данные: {1} {2}")
     @MethodSource("provideOrderTestData")
     void parameterizedOrderTest(
-            BrowserType browserType,
+            BrowserSetup.Browser browser,
             String name,
             String lastName,
             String address,
             String station,
-            String phone
+            String phone,
+            String date,
+            String period,
+            String color
     ) {
-        // Инициализация драйвера
-        initializeDriver(browserType);
-
+        initializeDriver(browser);
         try {
-            // Выполнение теста
             OrderFinished finishedPage = new MainPage(driver)
                     .clickOrderButton()
                     .fillAndSubmitForm(
@@ -44,10 +42,9 @@ public class OrderTest {
                             phone
                     )
                     .fillAndSubmitSecondStep(
-                            "2024-03-25",
-                            "сутки",
-                            "grey",
-                            ""
+                            date,
+                            period,
+                            color
                     );
 
             assertTrue(finishedPage.isSuccessDisplayed(), "Окно успеха не отображается");
@@ -56,26 +53,39 @@ public class OrderTest {
         }
     }
 
-    private void initializeDriver(BrowserType browserType) {
-        if (browserType == BrowserType.CHROME) {
-            driver = BrowserSetUp.createChromeDriver();
-        } else {
-            driver = BrowserSetUp.createFirefoxDriver();
-        }
-        driver.get("https://qa-scooter.praktikum-services.ru/");
-        waitForPageLoad();
-    }
+    private void initializeDriver(BrowserSetup.Browser browser) {
+        driver = BrowserSetup.createDriver(browser);
 
-    private void waitForPageLoad() {
+        driver.get("https://qa-scooter.praktikum-services.ru/");
         new WebDriverWait(driver, Duration.ofSeconds(15))
                 .until(d -> d.findElement(By.className("Home_Header__iJKdX")).isDisplayed());
     }
 
     static Stream<Arguments> provideOrderTestData() {
-        return Stream.of(BrowserType.values()).flatMap(browser ->
+        return Stream.of(BrowserSetup.Browser.values()).flatMap(browser ->
                 Stream.of(
-                        Arguments.of(browser, "Иван", "Иванов", "ул. неизвестная 1", "Новокузнецкая", "+32100000000"),
-                        Arguments.of(browser, "Петр", "Петров", "ул. Вторая 5", "Дмитровская", "+12345679878")
+                        Arguments.of(
+                                browser,
+                                "Иван",
+                                "Иванов",
+                                "ул. неизвестная 1",
+                                "Новокузнецкая",
+                                "+32100000000",
+                                "2024-03-25",
+                                "сутки",
+                                "grey"
+                        ),
+                        Arguments.of(
+                                browser,
+                                "Петр",
+                                "Петров",
+                                "ул. Вторая 5",
+                                "Дмитровская",
+                                "+12345679878",
+                                "2024-03-26",
+                                "двое суток",
+                                "black"
+                        )
                 ));
     }
 

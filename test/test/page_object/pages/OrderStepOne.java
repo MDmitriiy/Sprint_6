@@ -1,4 +1,4 @@
-package PageObject.pages;
+package page_object.pages;
 
 import org.openqa.selenium.By;
 

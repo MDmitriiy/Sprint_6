@@ -1,4 +1,4 @@
-package PageObject.pages;
+package page_object.pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
@@ -13,7 +13,6 @@ public class OrderStepTwo {
     // Локаторы
     private final By dateField = By.xpath("//input[@placeholder='* Когда привезти самокат']");
     private final By rentalPeriodDropdown = By.className("Dropdown-root");
-    private final By commentField = By.xpath("//input[@placeholder='Комментарий для курьера']");
     //Локатор кнопки заказать
     private final By orderButton = By.xpath("//*[@id=\"root\"]/div/div[2]/div[3]/button[2]");
     //Локатор кнопки подтверждени заказа
@@ -24,10 +23,9 @@ public class OrderStepTwo {
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(5));
     }
 
-    public OrderFinished fillAndSubmitSecondStep(String date, String period, String color, String comment) {
+    public OrderFinished fillAndSubmitSecondStep(String date, String period, String color) {
         driver.findElement(dateField).sendKeys(date);
         selectColor(color);
-        driver.findElement(commentField).sendKeys(comment);
         selectRentalPeriod(period);
         driver.findElement(orderButton).click();
         driver.findElement(confirmYesButton).click();
