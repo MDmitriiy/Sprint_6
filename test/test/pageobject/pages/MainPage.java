@@ -1,4 +1,4 @@
-package page_object.pages;
+package pageobject.pages;
 
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.ExpectedConditions;

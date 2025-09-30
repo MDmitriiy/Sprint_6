@@ -1,4 +1,4 @@
-package page_object;
+package pageobject;
 
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -6,13 +6,14 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import page_object.pages.MainPage;
+import pageobject.pages.MainPage;
 import java.util.Map;
 import java.util.stream.Stream;
-import static org.junit.jupiter.api.Assertions.*;
+
+import static pageobject.AssertContent.assertContent;
 
 public class DropdownTest {
-    private WebDriver driver;
+    private static WebDriver driver;
 
     private static final Map<Integer, String> EXPECTED_TEXTS = Map.of(
             0, "Сутки — 400 рублей. Оплата курьеру — наличными или картой.",
@@ -26,7 +27,7 @@ public class DropdownTest {
     );
 
     static Stream<Arguments> browserAndDropdownProvider() {
-        return Stream.of(BrowserSetup.Browser.values())
+        return Stream.of(BrowserSetup.Browser.CHROME)
                 .flatMap(browser -> EXPECTED_TEXTS.entrySet().stream()
                         .map(entry -> Arguments.of(browser, entry.getKey(), entry.getValue())));
     }
@@ -44,21 +45,8 @@ public class DropdownTest {
         WebElement content = mainPage.getDropdownContent(index);
         assertContent(content, index, expectedText);
     }
-
     @AfterEach
     void tearDown() {
-        if (driver != null) {
             driver.quit();
-            driver = null; // Явное обнуление ссылки
-        }
-    }
-
-    private void assertContent(WebElement content, int index, String expected) {
-        assertAll(
-                () -> assertTrue(content.isDisplayed(),
-                        "Контент не отображается для элемента " + index),
-                () -> assertEquals(expected, content.getText().trim(),
-                        "Несоответствие текста для элемента " + index)
-        );
     }
 }

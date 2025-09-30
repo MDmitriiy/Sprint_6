@@ -1,13 +1,9 @@
-package page_object.pages;
+package pageobject.pages;
 
 import org.openqa.selenium.By;
-
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
-
-
 import java.time.Duration;
 
 public class OrderStepOne {
@@ -39,10 +35,8 @@ public class OrderStepOne {
     }
 
     private void selectMetroStation(String station) {
-        WebElement dropdown = new WebDriverWait(driver, Duration.ofSeconds(10))
-                .until(ExpectedConditions.elementToBeClickable(metroDropdown));
-        dropdown.click();
+        driver.findElement(metroDropdown).click();
         driver.findElement(metroDropdown).sendKeys(station);
-        driver.findElement(By.xpath("/html/body/div/div/div[2]/div[2]/div[4]/div[1]/div[2]/ul/li[1]/button/div[2]")).click();
+        driver.findElement(By.xpath(String.format("//button[normalize-space()='%s']", station))).click();
     }
 }

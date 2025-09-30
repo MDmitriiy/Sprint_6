@@ -1,4 +1,4 @@
-package page_object.pages;
+package pageobject.pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;

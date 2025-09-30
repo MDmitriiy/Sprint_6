@@ -1,4 +1,4 @@
-package page_object;
+package pageobject;
 
 import io.github.bonigarcia.wdm.WebDriverManager;
 import org.openqa.selenium.WebDriver;
